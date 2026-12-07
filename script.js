@@ -94,7 +94,6 @@ window.addEventListener('mousemove', (e) => {
   mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
 });
 
-// 6. Web Audio Synth + Real Frequency Analyser
 // 6. Bulletproof MP3 Audio Player + Bass Analyser
 const tracks = [
   { title: '01 // FAKE_LIFE.MP3', src: './track1.mp3' }
