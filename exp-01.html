@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXP_01 // PROCEDURAL 2D-TO-3D PIPELINE — PLUTONIUM LABS</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <style>
+    :root {
+      --bg: #F4F4F6;
+      --surface: #FFFFFF;
+      --text: #0A0A0A;
+      --border: #0A0A0A;
+      --neon: #39FF14;
+    }
+    body.dark-mode {
+      --bg: #0A0A0A;
+      --surface: #121214;
+      --text: #F4F4F6;
+      --border: #39FF14;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      transition: background 0.3s ease, color 0.3s ease;
+      line-height: 1.6;
+    }
+    .mono { font-family: 'Space Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(1.15rem + env(safe-area-inset-top)) 2rem 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header a { color: inherit; text-decoration: none; }
+    .badge { background: var(--neon); color: #0A0A0A; padding: 2px 8px; font-weight: 700; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 3rem 2rem 5rem 2rem; }
+    .hero-block { border-bottom: 1px solid var(--border); padding-bottom: 2.5rem; margin-bottom: 3rem; }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin: 1rem 0; }
+    .lead { font-size: 1.1rem; max-width: 720px; opacity: 0.88; margin-bottom: 1.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.85rem 1.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--neon); color: #0A0A0A; border-color: #0A0A0A; }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0px var(--neon); }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; margin-bottom: 3rem; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    video {
+      width: 100%;
+      display: block;
+      background: #0A0A0A;
+      border: 1px solid var(--border);
+    }
+    .caption { font-size: 0.9rem; opacity: 0.85; margin-top: 0.85rem; }
+    .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .spec-card { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; }
+    .spec-card h3 { font-size: 1.15rem; margin: 0.5rem 0 0.75rem 0; }
+    .spec-card ul { padding-left: 1.2rem; font-size: 0.92rem; opacity: 0.9; }
+    .spec-card li { margin-bottom: 0.45rem; }
+    .license-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./index.html" class="mono"><strong>PLUTONIUM LABS</strong> // <span class="badge">PU-239</span></a>
+    <div style="display:flex; gap:1rem; align-items:center;">
+      <a href="./index.html#work" class="mono">&larr; [BACK_TO_LAB]</a>
+      <button class="btn" id="theme-toggle" type="button" style="padding:0.5rem 0.9rem;">INVERT REALITY</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-block">
+      <div class="mono">[ARTIFACT: EXP_01 // STATUS: SHIPPED // BLENDER 4 LTS]</div>
+      <h1>Procedural 2D-to-3D Pipeline</h1>
+      <p class="lead">
+        A lightweight, non-destructive Blender 4 LTS workflow combining Grease Pencil and Geometry Nodes to convert hand-drawn 2D strokes into volumetric 3D meshes—engineered specifically to run smoothly on constrained and legacy hardware.
+      </p>
+      <div class="btn-row">
+        <a href="./exp01-pipeline.zip" download class="btn btn-primary">&darr; DOWNLOAD .BLEND ARCHIVE (405 KB)</a>
+        <a href="https://calendly.com/hello-plutoniumlabs" target="_blank" rel="noopener noreferrer" class="btn">BOOK DISCOVERY CALL</a>
+      </div>
+    </section>
+
+    <section class="video-grid">
+      <div class="panel">
+        <div class="panel-header mono">
+          <span>[01 // TOPOLOGY &amp; VOXEL DENSITY]</span>
+          <span>WIREFRAME</span>
+        </div>
+        <video src="./exp01-wireframe.mp4" autoplay loop muted playsinline controls></video>
+        <p class="caption">
+          Live adjustment of <strong>Brush Size</strong>, <strong>Modifier Voxel Size</strong>, and <strong>Line / Point Spacing</strong> (controlling voxel sparsity) to balance silhouette fidelity against polycount.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header mono">
+          <span>[02 // SURFACE SHADING &amp; GRAIN]</span>
+          <span>TEXTURED MESH</span>
+        </div>
+        <video src="./exp01-woodgrain.mp4" autoplay loop muted playsinline controls></video>
+        <p class="caption">
+          Real-time procedural surface resolution (<strong>Voxel Resolution: 200</strong> with a <strong>1m brush</strong>) producing smooth organic wood-grain topology without high-poly sculpting overhead.
+        </p>
+      </div>
+    </section>
+
+    <section class="spec-grid">
+      <div class="spec-card">
+        <div class="mono">[01 // ARCHIVE_CONTENTS]</div>
+        <h3>Included Project Files</h3>
+        <ul>
+          <li><strong>Blended_Layers.blend:</strong> Unified Grease Pencil stroke stack feeding a single procedural volume-to-mesh output.</li>
+          <li><strong>Separate_Layers.blend:</strong> Isolated stroke layers with independent voxel resolution and thickness controls.</li>
+          <li><strong>README.md:</strong> Quick-start parameter notes and hardware optimization guidelines.</li>
+        </ul>
+      </div>
+
+      <div class="spec-card">
+        <div class="mono">[02 // EXPOSED_CONTROLS]</div>
+        <h3>Modifier Stack Parameters</h3>
+        <ul>
+          <li><strong>Stroke Point Spacing:</strong> Controls input point density and voxel sparsity along drawn curves.</li>
+          <li><strong>Brush Radius (1m default):</strong> Scales stroke thickness prior to volumetric conversion.</li>
+          <li><strong>Voxel Resolution (200 default):</strong> Tunes final mesh smoothness for real-time viewport responsiveness on older Macs/GPUs.</li>
+        </ul>
+      </div>
+
+      <div class="spec-card">
+        <div class="mono">[03 // PIPELINE_GOAL]</div>
+        <h3>Built for Constrained Hardware</h3>
+        <ul>
+          <li>Eliminates heavy subdivision and remesh bottlenecks during concept blocking.</li>
+          <li>Direct 2D-to-3D iteration loop for rapid silhouette exploration and stylized assets.</li>
+          <li>Ready for clean export to real-time engines (UE5, Unity, WebGL).</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="license-box">
+      <div class="mono">LICENSE: MIT OPEN-SOURCE // FREE FOR COMMERCIAL &amp; R&amp;D USE</div>
+      <a href="./exp01-pipeline.zip" download class="btn btn-primary">&darr; GET EXP_01.ZIP</a>
+    </div>
+  </main>
+
+  <script>
+    const toggle = document.getElementById("theme-toggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+    });
+  </script>
+</body>
+</html>
