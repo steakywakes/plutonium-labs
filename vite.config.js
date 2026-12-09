@@ -6,9 +6,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        exp01: resolve(__dirname, 'exp-01.html'),
-        exp02: resolve(__dirname, 'exp-02.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        exp01: resolve(import.meta.dirname, 'exp-01.html'),
+        exp02: resolve(import.meta.dirname, 'exp-02.html'),
       },
     },
   },
