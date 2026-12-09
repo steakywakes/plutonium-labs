@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXP_02 // CYBERPUNK CROWD DENSITY &amp; LOD MANAGER — PLUTONIUM LABS</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+  <style>
+    :root {
+      --bg: #F4F4F6;
+      --surface: #FFFFFF;
+      --text: #0A0A0A;
+      --border: #0A0A0A;
+      --neon: #39FF14;
+    }
+    body.dark-mode {
+      --bg: #0A0A0A;
+      --surface: #121214;
+      --text: #F4F4F6;
+      --border: #39FF14;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      transition: background 0.3s ease, color 0.3s ease;
+      line-height: 1.6;
+    }
+    .mono { font-family: 'Space Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(1.15rem + env(safe-area-inset-top)) 2rem 1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header a { color: inherit; text-decoration: none; }
+    .badge { background: var(--neon); color: #0A0A0A; padding: 2px 8px; font-weight: 700; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 3rem 2rem 5rem 2rem; }
+    .hero-block { border-bottom: 1px solid var(--border); padding-bottom: 2.5rem; margin-bottom: 3rem; }
+    h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin: 1rem 0; }
+    .lead { font-size: 1.1rem; max-width: 760px; opacity: 0.88; margin-bottom: 1.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.85rem 1.4rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--neon); color: #0A0A0A; border-color: #0A0A0A; }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0px var(--neon); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    video {
+      width: 100%;
+      display: block;
+      background: #0A0A0A;
+      border: 1px solid var(--border);
+    }
+    .caption { font-size: 0.92rem; opacity: 0.85; margin-top: 0.85rem; }
+    .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .spec-card { background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; }
+    .spec-card h3 { font-size: 1.15rem; margin: 0.5rem 0 0.75rem 0; }
+    .spec-card ul { padding-left: 1.2rem; font-size: 0.92rem; opacity: 0.9; }
+    .spec-card li { margin-bottom: 0.45rem; }
+    .license-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./index.html" class="mono"><strong>PLUTONIUM LABS</strong> // <span class="badge">PU-239</span></a>
+    <div style="display:flex; gap:1rem; align-items:center;">
+      <a href="./index.html#work" class="mono">&larr; [BACK_TO_LAB]</a>
+      <button class="btn" id="theme-toggle" type="button" style="padding:0.5rem 0.9rem;">INVERT REALITY</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-block">
+      <div class="mono">[ARTIFACT: EXP_02 // STATUS: SHIPPED // UNREAL ENGINE 5.8 C++]</div>
+      <h1>Cyberpunk Crowd Density &amp; LOD Manager</h1>
+      <p class="lead">
+        A real-time C++ crowd orchestration system for Unreal Engine 5.8 combining pre-warmed skeletal object pooling, Hierarchical Instanced Static Meshes (HISM), and 4-bucket staggered frame slicing to scale dense urban crowds while maintaining steady frame pacing.
+      </p>
+      <div class="btn-row">
+        <a href="https://calendly.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">BOOK R&amp;D CONSULTATION</a>
+        <a href="./index.html#work" class="btn">VIEW ALL EXPERIMENTS</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header mono">
+        <span>[01 // REAL-TIME TELEMETRY, DENSITY SCRUB &amp; WIREFRAME]</span>
+        <span>UE 5.8 C++ // 600 AGENTS</span>
+      </div>
+      <video src="./exp02-crowd.mp4" autoplay loop muted playsinline controls></video>
+      <p class="caption">
+        Live Play-In-Editor benchmark showing <strong>600 active agents</strong> dynamically transitioning across near-field skeletal characters (<code>LOD 0</code>) and GPU-instanced <code>HISM</code> proxies (<code>LOD 1 / LOD 2</code>), live <code>DensityScale</code> scrubbing, and wireframe draw-call inspection with real-time <code>stat fps</code> telemetry.
+      </p>
+    </section>
+
+    <section class="spec-grid">
+      <div class="spec-card">
+        <div class="mono">[01 // 3-TIER_CDLOD]</div>
+        <h3>Distance-Based LOD Tiers</h3>
+        <ul>
+          <li><strong>LOD 0 (0–15m):</strong> Pre-warmed pool of full skeletal <code>ACharacter</code> agents with zero runtime spawn hitches.</li>
+          <li><strong>LOD 1 (15–45m):</strong> Swaps into GPU-instanced <code>UHierarchicalInstancedStaticMeshComponent</code> updated at 60Hz.</li>
+          <li><strong>LOD 2 (45m+):</strong> Retains distant crowd silhouettes via 4-bucket staggered tick slicing (~15Hz CPU update).</li>
+        </ul>
+      </div>
+
+      <div class="spec-card">
+        <div class="mono">[02 // GPU_CUSTOM_DATA]</div>
+        <h3>Per-Instance Shader Pipeline</h3>
+        <ul>
+          <li><strong>CustomData[0] (Clip State):</strong> Separates walking vs. idle cadence per instance in a single draw call.</li>
+          <li><strong>CustomData[1] (Phase Offset):</strong> Desynchronizes World Position Offset step cycles across 600 agents.</li>
+          <li><strong>CustomData[2] (Debug Tier):</strong> Real-time visual LOD ring overlays for profiling transitions.</li>
+        </ul>
+      </div>
+
+      <div class="spec-card">
+        <div class="mono">[03 // RUNTIME_BUDGETING]</div>
+        <h3>Dynamic Frame Protection</h3>
+        <ul>
+          <li><strong>Live Density Scaling:</strong> Runtime <code>SetCrowdDensityScale()</code> adjusts active crowd budgets without reallocating pools.</li>
+          <li><strong>Squared-Distance Culling:</strong> Eliminates square-root math across per-frame spatial checks.</li>
+          <li><strong>Apple Silicon &amp; Console Ready:</strong> Built and profiled natively on macOS ARM64 / Metal in UE 5.8.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="license-box">
+      <div class="mono">STACK: UNREAL ENGINE 5.8 // C++ // HISM // STATETREE // METAL</div>
+      <a href="./exp-01.html" class="btn">&larr; PREV: EXP_01 PIPELINE</a>
+    </div>
+  </main>
+
+  <script>
+    const toggle = document.getElementById("theme-toggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+    });
+  </script>
+</body>
+</html>
